@@ -3,168 +3,265 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>آموزشگاه علمی نو | شبستر</title>
-    <!-- وارد کردن فونت برای زیبایی بیشتر -->
+    <title>دوره جامع ICDL | آموزشگاه علمی نو</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap');
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #0f172a;
+            --accent-color: #00b894;
+            --register-color: #f59e0b; /* رنگ طلایی برای دکمه ثبت نام */
+            --text-light: #f8fafc;
+            --text-dark: #1e293b;
+        }
 
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
             font-family: 'Vazirmatn', Tahoma, sans-serif;
         }
 
         body {
-            margin: 0;
-            padding: 0;
-            /* پس‌زمینه رنگی و مدرن */
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            background-attachment: fixed;
-            color: #333;
+            background-color: #f1f5f9;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* بخش هدر و قهرمان */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            color: var(--text-light);
+            padding: 80px 20px;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .badge {
+            background: var(--accent-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        /* استایل جدید دکمه ثبت نام */
+        .register-now-btn {
+            display: inline-block;
+            background: var(--register-color);
+            color: white;
+            padding: 15px 35px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            margin-top: 10px;
+        }
+        .register-now-btn:hover {
+            transform: scale(1.05);
+            background: #d97706;
+        }
+
+        /* بخش محتوا */
+        .container {
+            max-width: 1100px;
+            margin: -50px auto 50px;
+            padding: 0 20px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        /* بخش ویژگی‌های دوره */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-item {
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+        }
+
+        .feature-item h3 {
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        /* بخش تماس و شبکه اجتماعی */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .social-links {
             display: flex;
             flex-direction: column;
+            gap: 15px;
             align-items: center;
         }
 
-        /* هدر سایت */
-        header {
+        .social-card {
             width: 100%;
-            padding: 40px 20px;
-            text-align: center;
+            padding: 15px;
+            border-radius: 12px;
+            text-decoration: none;
             color: white;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
-        }
-
-        header h1 {
-            margin: 0;
-            font-size: 2.5rem;
-            letter-spacing: 1px;
-        }
-
-        .slogan {
-            font-size: 1.1rem;
-            opacity: 0.9;
-            margin-top: 10px;
-            font-style: italic;
-        }
-
-        /* کانتینر اصلی با افکت شیشه‌ای (Glassmorphism) */
-        .main-container {
-            width: 90%;
-            max-width: 900px;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border-radius: 30px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
-            margin: 20px auto 50px auto;
-            padding: 30px;
-        }
-
-        /* بخش اطلاعات تماس */
-        .info-card {
-            background: rgba(255, 255, 255, 0.5);
-            border-radius: 20px;
-            padding: 20px;
-            margin-bottom: 30px;
-            border-right: 6px solid #764ba2;
-        }
-
-        .info-item {
-            margin: 10px 0;
-            font-size: 1.1rem;
-            display: flex;
-            align-items: center;
-        }
-
-        .info-item strong {
-            margin-left: 10px;
-            color: #4834d4;
-        }
-
-        .manager-section {
             text-align: center;
-            margin-bottom: 30px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .manager-name {
-            font-size: 1.3rem;
-            color: #2d3436;
             font-weight: bold;
+            transition: 0.3s;
+            display: block;
         }
 
-        /* بخش فرم ثبت‌نام */
-        .form-container {
-            width: 100%;
-            height: 700px; /* ارتفاع فرم */
+        .ita { background: #28a745; }
+        .rubika { background: #ff4757; }
+        .bale { background: #007bff; }
+
+        .social-card:hover { opacity: 0.8; transform: scale(1.02); }
+
+        .info-card {
+            background: #f8fafc;
+            padding: 25px;
             border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-right: 5px solid var(--primary-color);
         }
 
-        iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
+        .phone-number {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            display: block;
+            margin: 15px 0;
+            text-decoration: none;
+        }
+
+        .call-btn {
+            display: block;
+            background: var(--accent-color);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
         }
 
         footer {
-            color: rgba(255,255,255,0.7);
-            font-size: 0.9rem;
-            margin-bottom: 30px;
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
         }
 
-        /* ریسپانسیو برای موبایل */
-        @media (max-width: 600px) {
-            header h1 { font-size: 1.8rem; }
-            .main-container { padding: 15px; width: 95%; }
-            .form-container { height: 850px; } /* در موبایل فرم بلندتر باشد */
-            .info-item { font-size: 0.95rem; }
+        /* ریسپانسیو */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1.1rem; }
+            .container { margin-top: 20px; }
+            .section { padding: 25px; }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>آموزشگاه علمی نو</h1>
-        <div class="slogan">«همگام با تکنولوژی، معمار آینده‌ی دیجیتال خود باشید»</div>
-    </header>
+    <section class="hero">
+        <span class="badge">فرصت استثنایی برای یادگیری</span>
+        <h1>دوره جامع مهارت‌های کامپیوتری ICDL</h1>
+        <p>«همگام با تکنولوژی، معمار آینده‌ی دیجیتال خود باشید»</p>
+        <!-- دکمه جدید که اضافه شد -->
+        <a href="https://formafzar.com/form/9xlxw" target="_blank" class="register-now-btn">🚀 ثبت نام در دوره کامپیوتر</a>
+    </section>
 
-    <div class="main-container">
+    <div class="container">
         
-        <div class="manager-section">
-            <div style="font-size: 0.9rem; color: #666;">مدیریت آموزشگاه:</div>
-            <div class="manager-name">مهندس بهروز ریحان‌بند</div>
+        <!-- بخش ویژگی‌های دوره -->
+        <div class="section">
+            <h2>چرا دوره ICDL ما؟</h2>
+            <div class="features">
+                <div class="feature-item">
+                    <h3>💻 آموزش عملی</h3>
+                    <p>یادگیری مستقیم روی نرم‌افزارهای کاربردی و پروژه‌محور.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>📜 اعتبار بالا</h3>
+                    <p>آموزش طبق استانداردهای بین‌المللی برای ورود به ادارات.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🚀 تسلط کامل</h3>
+                    <p>تسلط بر آفیس، اینترنت و امنیت دیجیتال در کمترین زمان.</p>
+                </div>
+            </div>
         </div>
 
-        <div class="info-card">
-            <div class="info-item">
-                <strong>📍 آدرس:</strong> شبستر، خیابان امام، روبروی نوبل تحریر، ساختمان حافظ، طبقه ۴
+        <div class="contact-grid">
+            <!-- بخش اطلاعات تماس -->
+            <div class="section">
+                <h2>اطلاعات واحد آموزش</h2>
+                <div class="info-card">
+                    <p><strong style="color: var(--primary-color);">مدیریت:</strong> مهندس بهروز ریحان‌بند</p>
+                    <p style="margin-top:10px;"><strong style="color: var(--primary-color);">📍 آدرس:</strong> شبستر، خیابان امام، روبروی نوبل تحریر، ساختمان حافظ، طبقه ۴</p>
+                    <hr style="margin:20px 0; opacity: 0.2;">
+                    <p><strong style="color: var(--primary-color);">📞 تماس مستقیم جهت ثبت‌نام:</strong></p>
+                    <a href="tel:09906349290" class="phone-number">09906349290</a>
+                    <a href="tel:09906349290" class="call-btn">کلیک کنید و تماس بگیرید</a>
+                </div>
             </div>
-            <div class="info-item">
-                <strong>📞 تماس:</strong> 09906349290
+
+            <!-- بخش شبکه‌های اجتماعی -->
+            <div class="section">
+                <h2>ارتباط با ما</h2>
+                <p style="text-align: center; margin-bottom: 20px; color: #64748b;">شناسه‌ی کاربری: behruz_reihanband</p>
+                <div class="social-links">
+                    <a href="https://eitaa.com/behruz_reihanband" target="_blank" class="social-card ita">ارتباط در ایتا</a>
+                    <a href="https://rubika.ir/behruz_reihanband" target="_blank" class="social-card rubika">ارتباط در روبیکا</a>
+                    <a href="https://ble.ir/behruz_reihanband" target="_blank" class="social-card bale">ارتباط در بله</a>
+                </div>
             </div>
-        </div>
-
-        <h2 style="text-align: center; color: #4834d4;">فرم ثبت‌نام دوره‌ها</h2>
-        <p style="text-align: center; color: #666; font-size: 0.9rem; margin-bottom: 20px;">(کامپیوتر | حسابداری | گردشگری)</p>
-
-        <div class="form-container">
-            <!-- فرم گوگل شما در اینجا قرار گرفته است -->
-            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSf8P_KImq_yX9p6lW6j9M6-t9D6YwL_xS7D-v_B5eL2n_0HAg/viewform?embedded=true" 
-                    frameborder="0" 
-                    marginheight="0" 
-                    marginwidth="0">
-                در حال بارگذاری فرم...
-            </iframe>
         </div>
 
     </div>
 
     <footer>
-        تمامی حقوق برای آموزشگاه علمی نو محفوظ است &copy; 2026
+        <p>آموزشگاه علمی نو | مدیریت: مهندس بهروز ریحان‌بند</p>
+        <p>&copy; 2026 تمامی حقوق محفوظ است.</p>
     </footer>
 
 </body>
