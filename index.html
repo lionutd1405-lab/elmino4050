@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آموزشگاه علمی نو | شبستر</title>
+    <!-- وارد کردن فونت برای زیبایی بیشتر -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;400;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            /* پس‌زمینه رنگی و مدرن */
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* هدر سایت */
+        header {
+            width: 100%;
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+        }
+
+        .slogan {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* کانتینر اصلی با افکت شیشه‌ای (Glassmorphism) */
+        .main-container {
+            width: 90%;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            margin: 20px auto 50px auto;
+            padding: 30px;
+        }
+
+        /* بخش اطلاعات تماس */
+        .info-card {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-right: 6px solid #764ba2;
+        }
+
+        .info-item {
+            margin: 10px 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-item strong {
+            margin-left: 10px;
+            color: #4834d4;
+        }
+
+        .manager-section {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .manager-name {
+            font-size: 1.3rem;
+            color: #2d3436;
+            font-weight: bold;
+        }
+
+        /* بخش فرم ثبت‌نام */
+        .form-container {
+            width: 100%;
+            height: 700px; /* ارتفاع فرم */
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        footer {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        /* ریسپانسیو برای موبایل */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .main-container { padding: 15px; width: 95%; }
+            .form-container { height: 850px; } /* در موبایل فرم بلندتر باشد */
+            .info-item { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>آموزشگاه علمی نو</h1>
+        <div class="slogan">«همگام با تکنولوژی، معمار آینده‌ی دیجیتال خود باشید»</div>
+    </header>
+
+    <div class="main-container">
+        
+        <div class="manager-section">
+            <div style="font-size: 0.9rem; color: #666;">مدیریت آموزشگاه:</div>
+            <div class="manager-name">مهندس بهروز ریحان‌بند</div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-item">
+                <strong>📍 آدرس:</strong> شبستر، خیابان امام، روبروی نوبل تحریر، ساختمان حافظ، طبقه ۴
+            </div>
+            <div class="info-item">
+                <strong>📞 تماس:</strong> 09906349290
+            </div>
+        </div>
+
+        <h2 style="text-align: center; color: #4834d4;">فرم ثبت‌نام دوره‌ها</h2>
+        <p style="text-align: center; color: #666; font-size: 0.9rem; margin-bottom: 20px;">(کامپیوتر | حسابداری | گردشگری)</p>
+
+        <div class="form-container">
+            <!-- فرم گوگل شما در اینجا قرار گرفته است -->
+            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSf8P_KImq_yX9p6lW6j9M6-t9D6YwL_xS7D-v_B5eL2n_0HAg/viewform?embedded=true" 
+                    frameborder="0" 
+                    marginheight="0" 
+                    marginwidth="0">
+                در حال بارگذاری فرم...
+            </iframe>
+        </div>
+
+    </div>
+
+    <footer>
+        تمامی حقوق برای آموزشگاه علمی نو محفوظ است &copy; 2026
+    </footer>
+
+</body>
+</html>
